@@ -6,7 +6,7 @@
 - Branch: `week-16-performance-deployment`
 - Baseline/tag: `v15.0.0-week15-testing-hardening` at `d62a32a25ed675139d8f306fb3e7bc20d5bcd931`
 - Planned tag: `v16.0.0-week16-performance-deployment`
-- State: implementation, verification, documentation, screenshot review, and reflection complete; student approved the final Week 16 commit and push
+- State: baseline Week 16 package pushed at `bffec145787ddad76afb387810cc0a1d0a04b19c`; module-compliance addendum implemented locally and pending final student review
 
 ### Verified results
 
@@ -14,14 +14,14 @@
 - Peak: 400/400, p95 550.07 ms, 31.25 req/s.
 - Safe outage: 100 bounded failures; recovery: 100/100, p95 361.43 ms, 9.53 req/s.
 - Backend: 56 tests, 274 assertions. Flutter: 14 tests. Supporting checks passed.
-- App-only narrow screenshot visually inspected; prior full-screen capture with chat content was deleted.
+- App-only desktop login, narrow login, and narrow dashboard screenshots visually inspected; prior full-screen capture with chat content was deleted.
 
 ### Decisions and blockers
 
 - Used ignored SQLite because the existing XAMPP MariaDB data directory could not start safely; no destructive repair was attempted.
 - Readiness is conditional for controlled academic nonproduction demonstration only.
 - MariaDB retesting, Apache memory/endurance investigation, backup restore, full rollback, full HTTPS, and alert ownership remain pending.
-- The student approved the final first-person reflection in `weeks/week-16/assessment/REFLECTION-REVIEW.md`; commit/push still requires explicit approval. Tag and release require separate approval.
+- The student approved the original first-person reflection. Exact module-prompt responses, decision records, monitoring/deployment records, setup instructions, and browser evidence were added in the compliance addendum; follow-up commit/push and the later tag/release require review and approval.
 
 ## Active Week 15 work
 

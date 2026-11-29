@@ -36,6 +36,24 @@ Based on the evidence, I recommend the Student Clearance Workflow only for a con
 
    The test was short, local, and used SQLite. MariaDB, endurance behavior, backup restoration, complete rollback, production HTTPS, and monitoring ownership remain unverified.
 
+## Required module prompt responses
+
+1. **Which decision had the greatest effect on reliability or security, and what evidence changed or confirmed your view?**
+
+   Separating liveness from readiness had the greatest effect. The focused readiness test confirmed that the application can remain executable while a required database dependency is unavailable, and that the safe response is a correlated HTTP 503 rather than a false healthy status.
+
+2. **Which failure or limitation was most difficult to reproduce, and how would you improve the test design?**
+
+   The unexplained Apache memory increase was harder to interpret than the controlled outage because the short profiles provide only before-and-after observations. I would add a longer endurance profile with scheduled Apache, PHP, database, latency, and error samples so a trend can be separated from normal caching or process growth.
+
+3. **What part can you explain and modify independently, and which artifact demonstrates it?**
+
+   The reproducible contribution to rehearse is the workload definition in `tools/week16-workload-profiles.json` and its execution by `tools/run-week16-load-test.php`. A safe modification would change a declared request count, mix, or threshold, rerun the controlled profile, and explain how the evidence and conclusion changed. I must personally confirm this capability during rehearsal.
+
+4. **What should an authorized maintainer verify next, and why is it outside the current evidence?**
+
+   The maintainer should restore MariaDB in an isolated authorized environment, run an endurance test, rehearse backup restoration and full rollback, and assign alert ownership. Those actions require database-owner authority, a compatible backup, longer observation time, and managed infrastructure outside the local academic evidence boundary.
+
 ## Student confirmation
 
 - [x] I reviewed and approved the final reflection wording.
