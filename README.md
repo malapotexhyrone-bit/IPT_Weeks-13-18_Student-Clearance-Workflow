@@ -8,18 +8,18 @@ This repository is the continuing Project 8 Student Clearance Workflow for PFEBS
 | --- | --- | --- | --- |
 | 13 | `v13.0.0-week13-automation` | Advanced Automation and Scripting | Complete |
 | 14 | `v14.0.0-week14-secure-integration` | Secure Data Exchange and Encryption | Tagged; GitHub Release missing |
-| 15 | `v15.0.0-week15-testing-hardening` | Integration Testing and Security Hardening | Technical package ready for final student review; not tagged or released |
-| 16 | `v16.0.0-week16-performance-deployment` | Performance Reliability and Deployment Evaluation | Not started |
+| 15 | `v15.0.0-week15-testing-hardening` | Integration Testing and Security Hardening | Tagged and released |
+| 16 | `v16.0.0-week16-performance-deployment` | Performance Reliability and Deployment Evaluation | Technical package ready for final review; not committed or pushed |
 | 17 | `v17.0.0-week17-uat-documentation-evaluation` | Final Integration UAT Documentation and Evaluation | Not started |
 | 18 | `v18.0.0-week18-final-review-defense` | Final Integration Review Examination and Technical Defense | Not started |
 
-Week 13 and Week 14 are preserved by immutable tags. The public GitHub release endpoint reports no release for the Week 14 tag, so this repository does not claim that release exists. Week 15 continues from the synchronized Week 14 baseline on `week-15-testing-hardening`.
+Week 15 is preserved by immutable tag and GitHub Release. Week 16 continues from that verified baseline on `week-16-performance-deployment`.
 
 ## Current status
 
-Week 15, **Integration Testing and Security Hardening**, is technically implemented and verified in the controlled local environment. Five ranked weaknesses were corrected. The focused suite passes 6 tests with 52 assertions, the Postman-compatible collection passes 36 requests with 234 assertions, and the complete backend suite passes 53 tests with 254 assertions. Pint, the locked Composer audit, and Flutter analysis pass. The Flutter regression passes 14 tests, including eight focused Week 15 loading, empty, authorization, not-found, network, timeout, server-error, and recovery scenarios.
+Week 16, **Performance Reliability and Deployment Evaluation**, is implemented and verified in a controlled localhost environment. Ordinary and peak profiles passed their thresholds: 100/100 requests at p95 347.79 ms and 400/400 at p95 550.07 ms. A safe outage produced bounded failures, and the recovered service passed 100/100 requests at p95 361.43 ms. The final backend regression passes 56 tests with 274 assertions; Flutter passes 14 tests and analysis, formatting, validation, audit, and release-build checks pass.
 
-The complete Week 15 package is committed and pushed at `ec402134e297671b8aace89c938193fbd12b0ae2`. Activity 1, Activity 2, IA6, the weekly summary, and the mapped evidence package are organized under `weeks/week-15/`. The final audit remediated `CVE-2026-128083` by updating Laravel from 12.70.2 to 12.73.0; the post-update audit is clean and the backend regression still passes. The immutable tag and GitHub Release require separate later approval. The student reflection and one optional manual terminal screenshot remain student actions. The student confirmed instructor approval and registration for Project 8; the official registry itself was not inspected.
+The readiness recommendation is conditional academic nonproduction use only. XAMPP MariaDB could not start safely, so the measured deployment used an ignored SQLite database. MariaDB retesting, Apache memory investigation, backup/restore, complete HTTPS, and monitoring ownership remain prerequisites. Week 16 is not committed or pushed; student review and approval are required first.
 
 ## Approved stack
 

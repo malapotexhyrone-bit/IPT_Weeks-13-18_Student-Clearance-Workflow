@@ -5,6 +5,7 @@
 /backend/node_modules/
 /backend/public/build/
 /backend/database/database.sqlite
+/backend/database/week16-*.sqlite
 /backend/storage/*.key
 /backend/storage/https/
 /frontend/.dart_tool/

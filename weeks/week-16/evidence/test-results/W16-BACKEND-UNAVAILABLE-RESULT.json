@@ -1,0 +1,259 @@
+{
+    "schema_version": 1,
+    "profile": "ordinary",
+    "started_at": "2026-11-29T02:55:38+00:00",
+    "completed_at": "2026-11-29T02:55:53+00:00",
+    "environment": {
+        "base_url": "https://localhost:9443/api/v1",
+        "php_version": "8.2.12",
+        "operating_system": "Windows",
+        "database_driver": "sqlite",
+        "data_classification": "fictional controlled data"
+    },
+    "workload": {
+        "simulated_users": 4,
+        "total_requests": 100,
+        "think_time_ms_between_batches": 100,
+        "connect_timeout_ms": 500,
+        "request_timeout_ms": 1500,
+        "request_mix_percent": {
+            "application_liveness": 10,
+            "application_readiness": 10,
+            "student_clearance_status": 40,
+            "office_task_queue": 30,
+            "administrator_failure_queue": 10
+        }
+    },
+    "summary": {
+        "requests": 100,
+        "successes": 0,
+        "errors": 100,
+        "error_rate_percent": 100,
+        "duration_seconds": 15.38,
+        "throughput_requests_per_second": 6.5,
+        "latency_ms": {
+            "minimum": 505.94,
+            "average": 510.37,
+            "p50": 510.62,
+            "p95": 512.83,
+            "p99": 513.21,
+            "maximum": 513.49
+        },
+        "http_status_counts": {
+            "0": 100
+        }
+    },
+    "endpoints": {
+        "administrator_failure_queue": {
+            "requests": 10,
+            "successes": 0,
+            "errors": 10,
+            "latency_ms": {
+                "minimum": 508.59,
+                "average": 511.11,
+                "p50": 510.76,
+                "p95": 513.1,
+                "p99": 513.1,
+                "maximum": 513.1
+            }
+        },
+        "student_clearance_status": {
+            "requests": 40,
+            "successes": 0,
+            "errors": 40,
+            "latency_ms": {
+                "minimum": 505.94,
+                "average": 509.93,
+                "p50": 509.93,
+                "p95": 512.79,
+                "p99": 513.49,
+                "maximum": 513.49
+            }
+        },
+        "office_task_queue": {
+            "requests": 30,
+            "successes": 0,
+            "errors": 30,
+            "latency_ms": {
+                "minimum": 506.18,
+                "average": 510.38,
+                "p50": 510.62,
+                "p95": 512.59,
+                "p99": 512.83,
+                "maximum": 512.83
+            }
+        },
+        "application_liveness": {
+            "requests": 10,
+            "successes": 0,
+            "errors": 10,
+            "latency_ms": {
+                "minimum": 506.97,
+                "average": 510.31,
+                "p50": 510.32,
+                "p95": 512.91,
+                "p99": 512.91,
+                "maximum": 512.91
+            }
+        },
+        "application_readiness": {
+            "requests": 10,
+            "successes": 0,
+            "errors": 10,
+            "latency_ms": {
+                "minimum": 508.99,
+                "average": 511.42,
+                "p50": 511.69,
+                "p95": 512.56,
+                "p99": 512.56,
+                "maximum": 512.56
+            }
+        }
+    },
+    "resource_observations": {
+        "client_peak_memory_mb": 24,
+        "client_user_cpu_seconds": 0.0469,
+        "client_system_cpu_seconds": 0.0469,
+        "scope_note": "Client-process signals only; server and database process observations are recorded separately."
+    },
+    "acceptance": {
+        "thresholds": {
+            "p95_latency_ms": 750,
+            "max_error_rate_percent": 1,
+            "min_throughput_requests_per_second": 5
+        },
+        "checks": {
+            "p95_latency_ms": true,
+            "error_rate_percent": false,
+            "minimum_throughput": true
+        },
+        "passed": false
+    },
+    "sample_errors": [
+        {
+            "endpoint": "administrator_failure_queue",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "office_task_queue",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "administrator_failure_queue",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "office_task_queue",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "administrator_failure_queue",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "administrator_failure_queue",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "application_liveness",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "application_readiness",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        },
+        {
+            "endpoint": "student_clearance_status",
+            "status": 0,
+            "transport_error": "No HTTP response was received before the bounded connection timeout.",
+            "safe_error_code": null
+        }
+    ],
+    "limitations": [
+        "Controlled localhost test on one development computer.",
+        "Fixed request count is not an endurance or enterprise-capacity test.",
+        "Short-lived test tokens are created in memory and revoked after the run."
+    ]
+}

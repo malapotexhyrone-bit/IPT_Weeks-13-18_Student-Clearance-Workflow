@@ -1,5 +1,28 @@
 # Project Progress
 
+## Active Week 16 work
+
+- Week: 16 Performance Reliability and Deployment Evaluation
+- Branch: `week-16-performance-deployment`
+- Baseline/tag: `v15.0.0-week15-testing-hardening` at `d62a32a25ed675139d8f306fb3e7bc20d5bcd931`
+- Planned tag: `v16.0.0-week16-performance-deployment`
+- State: implementation, verification, documentation, screenshot review, and reflection complete; student approved the final Week 16 commit and push
+
+### Verified results
+
+- Ordinary: 100/100, p95 347.79 ms, 9.61 req/s.
+- Peak: 400/400, p95 550.07 ms, 31.25 req/s.
+- Safe outage: 100 bounded failures; recovery: 100/100, p95 361.43 ms, 9.53 req/s.
+- Backend: 56 tests, 274 assertions. Flutter: 14 tests. Supporting checks passed.
+- App-only narrow screenshot visually inspected; prior full-screen capture with chat content was deleted.
+
+### Decisions and blockers
+
+- Used ignored SQLite because the existing XAMPP MariaDB data directory could not start safely; no destructive repair was attempted.
+- Readiness is conditional for controlled academic nonproduction demonstration only.
+- MariaDB retesting, Apache memory/endurance investigation, backup restore, full rollback, full HTTPS, and alert ownership remain pending.
+- The student approved the final first-person reflection in `weeks/week-16/assessment/REFLECTION-REVIEW.md`; commit/push still requires explicit approval. Tag and release require separate approval.
+
 ## Active Week 15 work
 
 - Week: 15 Integration Testing and Security Hardening

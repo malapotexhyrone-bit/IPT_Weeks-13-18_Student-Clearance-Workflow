@@ -2,6 +2,28 @@
 
 This changelog follows the continuing Weeks 13-18 Student Clearance Workflow. Each completed week is preserved by its own version tag and GitHub release.
 
+## Unreleased - Week 16 Performance Reliability and Deployment Evaluation
+
+### Added
+
+- Separate liveness and dependency-aware readiness endpoints with safe 503 behavior.
+- Dependency-free PHP load runner and ordinary/peak workload profiles with explicit thresholds.
+- Controlled trusted-localhost Apache configuration and isolated SQLite evaluation environment.
+- Genuine app-only responsive Flutter screenshot, deployment diagram, activities, assessment, logs, results, summary, and checklist.
+
+### Verified
+
+- Ordinary: 100/100, p95 347.79 ms, 9.61 req/s; peak: 400/400, p95 550.07 ms, 31.25 req/s.
+- Bounded outage: 100 expected failures; recovery: 100/100, p95 361.43 ms, 9.53 req/s.
+- Backend 56 tests/274 assertions; Flutter 14 tests; analysis, Pint, Composer validation/audit, and release build passed.
+- Five newly published Symfony advisories were corrected and the final locked audit is clean.
+
+### Limitations
+
+- MariaDB failed to start safely, so performance measurements use isolated SQLite and do not claim MySQL capacity.
+- Apache memory growth, endurance, backup restore, full rollback, all-HTTPS hosting, and centralized alerts remain unresolved.
+- Week 16 commit, push, tag, and release await the required approvals.
+
 ## Unreleased - Week 15 Integration Testing and Security Hardening
 
 ### Prepared

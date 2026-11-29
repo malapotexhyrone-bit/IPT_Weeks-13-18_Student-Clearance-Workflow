@@ -1,0 +1,138 @@
+{
+    "schema_version": 1,
+    "profile": "peak",
+    "started_at": "2026-11-29T02:55:01+00:00",
+    "completed_at": "2026-11-29T02:55:14+00:00",
+    "environment": {
+        "base_url": "https://localhost:8443/api/v1",
+        "php_version": "8.2.12",
+        "operating_system": "Windows",
+        "database_driver": "sqlite",
+        "data_classification": "fictional controlled data"
+    },
+    "workload": {
+        "simulated_users": 16,
+        "total_requests": 400,
+        "think_time_ms_between_batches": 0,
+        "connect_timeout_ms": 500,
+        "request_timeout_ms": 1500,
+        "request_mix_percent": {
+            "application_liveness": 5,
+            "application_readiness": 10,
+            "student_clearance_status": 45,
+            "office_task_queue": 30,
+            "administrator_failure_queue": 10
+        }
+    },
+    "summary": {
+        "requests": 400,
+        "successes": 400,
+        "errors": 0,
+        "error_rate_percent": 0,
+        "duration_seconds": 12.801,
+        "throughput_requests_per_second": 31.25,
+        "latency_ms": {
+            "minimum": 300.34,
+            "average": 432.55,
+            "p50": 419.36,
+            "p95": 550.07,
+            "p99": 590.67,
+            "maximum": 675.72
+        },
+        "http_status_counts": {
+            "200": 400
+        }
+    },
+    "endpoints": {
+        "administrator_failure_queue": {
+            "requests": 40,
+            "successes": 40,
+            "errors": 0,
+            "latency_ms": {
+                "minimum": 364.57,
+                "average": 439.28,
+                "p50": 425.69,
+                "p95": 525.3,
+                "p99": 567.03,
+                "maximum": 567.03
+            }
+        },
+        "student_clearance_status": {
+            "requests": 180,
+            "successes": 180,
+            "errors": 0,
+            "latency_ms": {
+                "minimum": 361.2,
+                "average": 445.44,
+                "p50": 426.76,
+                "p95": 557.32,
+                "p99": 662.69,
+                "maximum": 675.72
+            }
+        },
+        "office_task_queue": {
+            "requests": 120,
+            "successes": 120,
+            "errors": 0,
+            "latency_ms": {
+                "minimum": 359.63,
+                "average": 442.87,
+                "p50": 429.02,
+                "p95": 547.22,
+                "p99": 590.38,
+                "maximum": 590.67
+            }
+        },
+        "application_readiness": {
+            "requests": 40,
+            "successes": 40,
+            "errors": 0,
+            "latency_ms": {
+                "minimum": 320.84,
+                "average": 372.11,
+                "p50": 353.95,
+                "p95": 441.24,
+                "p99": 547.91,
+                "maximum": 547.91
+            }
+        },
+        "application_liveness": {
+            "requests": 20,
+            "successes": 20,
+            "errors": 0,
+            "latency_ms": {
+                "minimum": 300.34,
+                "average": 362.14,
+                "p50": 352.95,
+                "p95": 426.07,
+                "p99": 442.69,
+                "maximum": 442.69
+            }
+        }
+    },
+    "resource_observations": {
+        "client_peak_memory_mb": 24,
+        "client_user_cpu_seconds": 0.7813,
+        "client_system_cpu_seconds": 0.375,
+        "scope_note": "Client-process signals only; server and database process observations are recorded separately."
+    },
+    "acceptance": {
+        "thresholds": {
+            "p95_latency_ms": 1200,
+            "max_error_rate_percent": 2,
+            "min_throughput_requests_per_second": 10
+        },
+        "checks": {
+            "p95_latency_ms": true,
+            "error_rate_percent": true,
+            "minimum_throughput": true
+        },
+        "passed": true
+    },
+    "sample_errors": [],
+    "limitations": [
+        "Controlled localhost test on one development computer.",
+        "Fixed request count is not an endurance or enterprise-capacity test.",
+        "Short-lived test tokens are created in memory and revoked after the run."
+    ]
+}
