@@ -1,0 +1,745 @@
+openapi: 3.1.1
+info:
+  title: Student Clearance Workflow API
+  version: 17.0.0
+  description: >-
+    Controlled academic API for clearance initiation, office review, deficiency
+    resolution, completion, automation failure handling, and protected exchange.
+    All sample data is fictional. This specification documents the Week 17 build.
+servers:
+  - url: https://localhost:8443/api/v1
+    description: Trusted local HTTPS test API
+tags:
+  - name: Health
+  - name: Authentication
+  - name: Student clearance
+  - name: Office review
+  - name: Administration
+  - name: Secure exchange
+paths:
+  /health/live:
+    get:
+      tags: [Health]
+      operationId: getLiveness
+      summary: Check whether the application process is running
+      responses:
+        '200':
+          description: Application is live.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /health/ready:
+    get:
+      tags: [Health]
+      operationId: getReadiness
+      summary: Check whether required dependencies are ready
+      responses:
+        '200':
+          description: Application and database are ready.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /auth/login:
+    post:
+      tags: [Authentication]
+      operationId: login
+      summary: Authenticate a controlled test user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authentication succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          description: Login attempts exceeded the bounded rate limit.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /auth/logout:
+    post:
+      tags: [Authentication]
+      operationId: logout
+      summary: Revoke the current API token
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Token revoked.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /me:
+    get:
+      tags: [Authentication]
+      operationId: getCurrentUser
+      summary: Return the authenticated role and office assignment
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Current user returned.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/User'
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /clearances:
+    post:
+      tags: [Student clearance]
+      operationId: initiateClearance
+      summary: Initiate one clearance for the authenticated student and term
+      description: Requires the student role. An Idempotency-Key can safely replay the same request.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [term_code]
+              properties:
+                term_code:
+                  type: string
+                  maxLength: 30
+                  examples: [2026-2027-1]
+      responses:
+        '201':
+          description: Clearance and office tasks created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClearanceResponse'
+        '200':
+          description: Matching idempotent request replayed without duplication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClearanceResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /clearances/current:
+    get:
+      tags: [Student clearance]
+      operationId: getCurrentClearance
+      summary: Return only the authenticated student's latest clearance
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Clearance returned; data is null when none exists.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    oneOf:
+                      - $ref: '#/components/schemas/Clearance'
+                      - type: 'null'
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /office-tasks:
+    get:
+      tags: [Office review]
+      operationId: listAssignedOfficeTasks
+      summary: List tasks belonging only to the authenticated reviewer's office
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Assigned office queue returned.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/OfficeQueueTask'
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /office-tasks/{officeTask}/deficiencies:
+    post:
+      tags: [Office review]
+      operationId: reportDeficiency
+      summary: Report one deficiency on a task assigned to the reviewer's office
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/OfficeTaskId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [description]
+              properties:
+                description:
+                  type: string
+                  minLength: 5
+                  maxLength: 1000
+      responses:
+        '201':
+          description: Deficiency recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Deficiency'
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /office-tasks/{officeTask}/approve:
+    post:
+      tags: [Office review]
+      operationId: approveOfficeTask
+      summary: Approve an eligible task assigned to the reviewer's office
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/OfficeTaskId'
+      responses:
+        '200':
+          description: Task approved; the response reports overall clearance status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfficeApprovalResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /deficiencies/{deficiency}/resolution:
+    post:
+      tags: [Student clearance]
+      operationId: resolveDeficiency
+      summary: Record the owning student's resolution and request re-review
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: deficiency
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resolution_note]
+              properties:
+                resolution_note:
+                  type: string
+                  minLength: 5
+                  maxLength: 1000
+      responses:
+        '200':
+          description: Resolution recorded and task moved to awaiting re-review.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Deficiency'
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /automation/failures:
+    get:
+      tags: [Administration]
+      operationId: listAutomationFailures
+      summary: List permanent automation failures requiring human action
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Human-action queue returned.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AutomationFailure'
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /automation/deliveries/{automationDelivery}/retry:
+    post:
+      tags: [Administration]
+      operationId: retryAutomationDelivery
+      summary: Request one bounded retry when the failure remains eligible
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: automationDelivery
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Retry accepted or completed according to the delivery state.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: object
+                    additionalProperties: true
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /secure-exchange/send:
+    post:
+      tags: [Secure exchange]
+      operationId: sendProtectedClearance
+      summary: Send a minimized authenticated-encryption envelope as an administrator
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [clearance_id]
+              properties:
+                clearance_id:
+                  type: integer
+                  minimum: 1
+      responses:
+        '200':
+          description: Receiver accepted the protected record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: object
+                    required: [message_id, status]
+                    properties:
+                      message_id:
+                        type: string
+                      status:
+                        type: string
+                  meta:
+                    $ref: '#/components/schemas/Meta'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '502':
+          description: Controlled receiver rejected or could not process the exchange.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /secure-exchange/receive:
+    post:
+      tags: [Secure exchange]
+      operationId: receiveProtectedClearance
+      summary: Validate service authentication, freshness, replay protection, and AES-GCM envelope
+      security:
+        - exchangeAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message_id, issued_at, expires_at, nonce, ciphertext, tag]
+              properties:
+                message_id:
+                  type: string
+                issued_at:
+                  type: string
+                  format: date-time
+                expires_at:
+                  type: string
+                  format: date-time
+                nonce:
+                  type: string
+                ciphertext:
+                  type: string
+                tag:
+                  type: string
+      responses:
+        '202':
+          description: Authenticated envelope accepted.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum token
+    exchangeAuth:
+      type: apiKey
+      in: header
+      name: X-Exchange-Signature
+      description: HMAC service authentication; additional timestamp and client headers are required by the receiver.
+  parameters:
+    CorrelationId:
+      name: X-Correlation-ID
+      in: header
+      required: false
+      schema:
+        type: string
+      description: Caller-supplied correlation identifier; a safe identifier is generated when omitted.
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 100
+        pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{7,99}$'
+    OfficeTaskId:
+      name: officeTask
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    Unauthorized:
+      description: Authentication is missing or invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    Forbidden:
+      description: Authenticated role or ownership is not authorized.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    ValidationFailed:
+      description: Input validation failed.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    Conflict:
+      description: The request conflicts with the current workflow state.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    ServiceUnavailable:
+      description: A required controlled dependency is unavailable.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+  schemas:
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 255
+        password:
+          type: string
+          minLength: 8
+          maxLength: 255
+    LoginResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          required: [token, user]
+          properties:
+            token:
+              type: string
+              writeOnly: true
+            user:
+              $ref: '#/components/schemas/User'
+        meta:
+          $ref: '#/components/schemas/Meta'
+    User:
+      type: object
+      required: [id, name, role, office]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        role:
+          type: string
+          enum: [student, office, admin]
+        office:
+          oneOf:
+            - $ref: '#/components/schemas/Office'
+            - type: 'null'
+    Office:
+      type: object
+      required: [code, name]
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+    ClearanceResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          $ref: '#/components/schemas/Clearance'
+        meta:
+          allOf:
+            - $ref: '#/components/schemas/Meta'
+            - type: object
+              properties:
+                replayed:
+                  type: boolean
+    Clearance:
+      type: object
+      required: [id, status, initiated_at, term, office_tasks]
+      properties:
+        id:
+          type: integer
+        status:
+          type: string
+          enum: [in_progress, completed]
+        initiated_at:
+          type: string
+          format: date-time
+        term:
+          type: object
+          required: [code, name]
+          properties:
+            code:
+              type: string
+            name:
+              type: string
+        office_tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfficeTask'
+    OfficeTask:
+      type: object
+      required: [id, status, due_at, office, deficiencies]
+      properties:
+        id:
+          type: integer
+        status:
+          type: string
+          enum: [pending, deficiency, awaiting_re_review, approved]
+        due_at:
+          type: string
+          format: date-time
+        office:
+          $ref: '#/components/schemas/Office'
+        deficiencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/Deficiency'
+    OfficeQueueTask:
+      allOf:
+        - $ref: '#/components/schemas/OfficeTask'
+        - type: object
+          required: [student]
+          properties:
+            student:
+              type: object
+              required: [id, name]
+              properties:
+                id:
+                  type: integer
+                name:
+                  type: string
+    Deficiency:
+      type: object
+      required: [id, status]
+      properties:
+        id:
+          type: integer
+        description:
+          type: string
+        status:
+          type: string
+          enum: [open, resolved]
+        resolution_note:
+          oneOf:
+            - type: string
+            - type: 'null'
+        resolved_at:
+          oneOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+        office_task:
+          type: object
+          additionalProperties: true
+    OfficeApprovalResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          required: [id, status, approved_at, office, clearance_status]
+          properties:
+            id:
+              type: integer
+            status:
+              type: string
+              const: approved
+            approved_at:
+              type: string
+              format: date-time
+            office:
+              $ref: '#/components/schemas/Office'
+            clearance_status:
+              type: string
+              enum: [in_progress, completed]
+        meta:
+          $ref: '#/components/schemas/Meta'
+    AutomationFailure:
+      type: object
+      required: [id, automation_type, error_code, attempt_count, correlation_id, retry_allowed]
+      properties:
+        id:
+          type: integer
+        automation_type:
+          type: string
+        error_code:
+          type: string
+        attempt_count:
+          type: integer
+        correlation_id:
+          type: string
+        retry_allowed:
+          type: boolean
+        next_step:
+          type: string
+    HealthResponse:
+      type: object
+      additionalProperties: true
+    Meta:
+      type: object
+      required: [correlation_id]
+      properties:
+        correlation_id:
+          type: string
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, correlation_id, fields]
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            correlation_id:
+              type: string
+            fields:
+              type: object
+              additionalProperties: true

@@ -26,4 +26,4 @@ Do not embed passwords, private keys, service secrets, or production endpoints i
 flutter build web --release --dart-define=API_BASE_URL=https://localhost:8443/api/v1
 ```
 
-Verify loading, success, empty, validation, authentication, authorization, network, server-error, and retry states. Check the login and principal workflow at desktop and narrow widths. Week 16 browser screenshots and automated state results are indexed under `weeks/week-16/evidence/`.
+Verify loading, success, empty, validation, authentication, authorization, network, server-error, and retry states. Check the login and principal workflow at desktop and narrow widths. Week 17 UAT scripts and genuine browser screenshots are indexed under `weeks/week-17/evidence/`; they use fictional data and do not substitute for the pending stakeholder acknowledgment.

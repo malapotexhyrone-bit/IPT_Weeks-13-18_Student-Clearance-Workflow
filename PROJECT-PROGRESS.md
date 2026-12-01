@@ -1,5 +1,41 @@
 # Project Progress
 
+## Active Week 17 work
+
+- Week: 17 Final Integration UAT Documentation and Evaluation
+- Branch: `week-17-uat-documentation-evaluation`
+- Baseline/tag: `v16.0.0-week16-performance-deployment` at `9edd5df23e66885f5f79985a4145a6e390a23483`
+- Planned tag: `v17.0.0-week17-uat-documentation-evaluation`
+- State: technical package and evidence complete for student review; no Week 17 commit or push yet
+
+### Prepared work
+
+- Added a full representative-role UAT test with the deficiency-resolution journey, final completion, administrator access, invalid input, authentication, office assignment, student ownership, unavailable-office failure, and recovery.
+- Added OpenAPI 3.1.1 documentation for the actual routes.
+- Added Activity 1, Activity 2, final architecture, UAT plan/results boundary, SA9, AS3, maintenance/handover, reflection review, evidence index, laboratory log, summary, and checklist.
+- Kept stakeholder findings, acknowledgment, and acceptance pending because no authorized external participant has yet completed UAT.
+
+### Verified results
+
+- Week 17 focused UAT: 6 tests, 43 assertions.
+- Complete Laravel regression: 62 tests, 317 assertions.
+- Flutter analysis completed; 16 recorded Flutter tests succeeded.
+- Laravel Pint, strict Composer validation, locked dependency audit, OpenAPI validation, and scoped secret-pattern scan passed.
+- Six genuine Flutter Web application screenshots were visually inspected; desktop, deficiency, resolution, re-review, completion, and narrow states are preserved without the blue GPT cursor/arrow.
+- The central 12-page Week 17 evidence DOCX was rendered through Microsoft Word, corrected for spacing, and visually inspected page by page.
+
+### Pending student and human actions
+
+- Student reviews the package, verifies the reflection in their own words, and approves or rejects the proposed Week 17 commit/push.
+- The student arranges actual UAT with the instructor-designated acceptance authority; findings and acknowledgment remain pending until that session occurs.
+- Request separate approval later for the Week 17 tag and GitHub Release.
+
+### Known limits
+
+- The Week 16 Git tag is verified on the remote; its GitHub Release publication was left pending in the Week 16 chat and is not part of Week 17 work.
+- External stakeholder UAT and acknowledgment remain pending.
+- MariaDB staging, institutional identity, production HTTPS, centralized alerts, backup restoration, full rollback, endurance, and named operational ownership remain unverified.
+
 ## Active Week 16 work
 
 - Week: 16 Performance Reliability and Deployment Evaluation

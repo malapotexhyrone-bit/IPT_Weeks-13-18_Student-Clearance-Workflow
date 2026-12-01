@@ -2,6 +2,20 @@
 
 This changelog follows the continuing Weeks 13-18 Student Clearance Workflow. Each completed week is preserved by its own version tag and GitHub release.
 
+## Unreleased - Week 17 Final Integration UAT Documentation and Evaluation
+
+### Added
+
+- Dedicated representative-role UAT regression covering the complete deficiency-resolution journey and five adverse or recovery cases.
+- OpenAPI 3.1.1 documentation for the implemented health, authentication, student, office, administrator, and secure-exchange routes.
+- Measurable UAT criteria, role-based scripts, technical findings record, architecture comparison, sensitivity analysis, final diagram, SA9, AS3, reflection, and maintenance/handover plan.
+- Week 17 evidence index, laboratory log, summary, and module-mapped submission checklist.
+
+### Boundaries
+
+- External stakeholder participation, findings, acknowledgment, and acceptance remain pending and are not replaced by automated tests or screenshots.
+- The build remains conditional for controlled academic nonproduction demonstration only.
+
 ## Unreleased - Week 16 Performance Reliability and Deployment Evaluation
 
 ### Added
@@ -22,7 +36,7 @@ This changelog follows the continuing Weeks 13-18 Student Clearance Workflow. Ea
 
 - MariaDB failed to start safely, so performance measurements use isolated SQLite and do not claim MySQL capacity.
 - Apache memory growth, endurance, backup restore, full rollback, all-HTTPS hosting, and centralized alerts remain unresolved.
-- Week 16 commit, push, tag, and release await the required approvals.
+- Week 16 completion commit and annotated tag are present on the remote. Public GitHub Release publication was not verified during the Week 17 starting-state audit.
 
 ## Unreleased - Week 15 Integration Testing and Security Hardening
 

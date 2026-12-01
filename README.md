@@ -9,17 +9,17 @@ This repository is the continuing Project 8 Student Clearance Workflow for PFEBS
 | 13 | `v13.0.0-week13-automation` | Advanced Automation and Scripting | Complete |
 | 14 | `v14.0.0-week14-secure-integration` | Secure Data Exchange and Encryption | Tagged; GitHub Release missing |
 | 15 | `v15.0.0-week15-testing-hardening` | Integration Testing and Security Hardening | Tagged and released |
-| 16 | `v16.0.0-week16-performance-deployment` | Performance Reliability and Deployment Evaluation | Baseline package pushed; compliance addendum under final review; tag/release pending |
-| 17 | `v17.0.0-week17-uat-documentation-evaluation` | Final Integration UAT Documentation and Evaluation | Not started |
+| 16 | `v16.0.0-week16-performance-deployment` | Performance Reliability and Deployment Evaluation | Complete and tagged; release publication not verified in Week 17 |
+| 17 | `v17.0.0-week17-uat-documentation-evaluation` | Final Integration UAT Documentation and Evaluation | Technical work in progress; stakeholder acceptance pending |
 | 18 | `v18.0.0-week18-final-review-defense` | Final Integration Review Examination and Technical Defense | Not started |
 
-Week 15 is preserved by immutable tag and GitHub Release. Week 16 continues from that verified baseline on `week-16-performance-deployment`.
+Week 17 continues from the verified Week 16 tag on `week-17-uat-documentation-evaluation`. Published weekly tags remain immutable.
 
 ## Current status
 
-Week 16, **Performance Reliability and Deployment Evaluation**, is implemented and verified in a controlled localhost environment. Ordinary and peak profiles passed their thresholds: 100/100 requests at p95 347.79 ms and 400/400 at p95 550.07 ms. A safe outage produced bounded failures, and the recovered service passed 100/100 requests at p95 361.43 ms. The final backend regression passes 56 tests with 274 assertions; Flutter passes 14 tests and analysis, formatting, validation, audit, and release-build checks pass.
+Week 17, **Final Integration UAT Documentation and Evaluation**, adds measurable role-based UAT criteria, a dedicated full-workflow and adverse-path regression, OpenAPI 3.1.1 documentation, architecture comparison and sensitivity analysis, SA9, AS3, known limitations, and a maintenance and handover plan. Technical results and screenshots are indexed under `weeks/week-17/evidence/`.
 
-The readiness recommendation is conditional academic nonproduction use only. XAMPP MariaDB could not start safely, so the measured deployment used an ignored SQLite database. MariaDB retesting, Apache memory investigation, backup/restore, complete HTTPS, and monitoring ownership remain prerequisites. The baseline Week 16 package is published at commit `bffec145787ddad76afb387810cc0a1d0a04b19c`; the module-compliance addendum requires final student review before a follow-up commit and push.
+The readiness recommendation remains conditional academic nonproduction use only. External stakeholder UAT participation, findings, acknowledgment, and acceptance are not claimed and remain pending. MariaDB staging, institutional identity, production HTTPS, centralized monitoring, backup restore, full rollback, endurance, and named operational ownership also remain prerequisites for broader use.
 
 ## Approved stack
 
@@ -47,6 +47,14 @@ weeks/
       screenshots/             genuine setup, source, test, and application captures
       test-results/            baseline, failures, targeted, and regression evidence
     WEEK-15-SUMMARY.md
+    SUBMISSION-CHECKLIST.md
+  week-16/                     performance, deployment, monitoring, and recovery evidence
+  week-17/
+    activities/                measurable UAT criteria and architecture alternatives
+    assessment/                UAT, SA9, AS3, maintenance, handover, and reflection
+    diagrams/                  final architecture and trust boundaries
+    evidence/                  logs, screenshots, results, and evidence index
+    WEEK-17-SUMMARY.md
     SUBMISSION-CHECKLIST.md
 evidence/week-14/
     screenshots/source-code/  real VS Code captures
@@ -82,7 +90,7 @@ flutter analyze
 flutter test
 ```
 
-The Week 16 backend regression passes 56 tests with 274 assertions. Flutter passes 14 tests, and Flutter analysis, the release build, Laravel Pint, Composer validation, and the locked security audit pass. Ordinary, peak, unavailable, and recovery results are preserved as machine-readable files. Genuine browser evidence covers desktop and narrow login layouts plus the authenticated narrow student dashboard. Evidence and limitations are indexed under `weeks/week-16/evidence/`.
+Week 16 results remain preserved under `weeks/week-16/evidence/`. Week 17 focused UAT passes 6 tests with 43 assertions; the complete Laravel regression passes 62 tests with 317 assertions; all 16 recorded Flutter tests succeed. OpenAPI validation covers 15 paths, 14 schemas, and 79 resolved local references. The result files and pending screenshot evidence are indexed under `weeks/week-17/evidence/`. Passing automated results do not replace the pending external UAT acknowledgment.
 
 ## Data and safety
 
