@@ -10,16 +10,18 @@ This repository is the continuing Project 8 Student Clearance Workflow for PFEBS
 | 14 | `v14.0.0-week14-secure-integration` | Secure Data Exchange and Encryption | Tagged; GitHub Release missing |
 | 15 | `v15.0.0-week15-testing-hardening` | Integration Testing and Security Hardening | Tagged and released |
 | 16 | `v16.0.0-week16-performance-deployment` | Performance Reliability and Deployment Evaluation | Complete and tagged; release publication not verified in Week 17 |
-| 17 | `v17.0.0-week17-uat-documentation-evaluation` | Final Integration UAT Documentation and Evaluation | Technical work in progress; stakeholder acceptance pending |
-| 18 | `v18.0.0-week18-final-review-defense` | Final Integration Review Examination and Technical Defense | Not started |
+| 17 | `v17.0.0-week17-uat-documentation-evaluation` | Final Integration UAT Documentation and Evaluation | Tagged; stakeholder acceptance pending |
+| 18 | `v18.0.0-week18-final-review-defense` | Final Integration Review Examination and Technical Defense | Technical defense package prepared locally; human examination pending |
 
-Week 17 continues from the verified Week 16 tag on `week-17-uat-documentation-evaluation`. Published weekly tags remain immutable.
+Week 18 continues from the verified Week 17 tag on `week-18-final-review-defense`. Published weekly tags remain immutable.
 
 ## Current status
 
-Week 17, **Final Integration UAT Documentation and Evaluation**, adds measurable role-based UAT criteria, a dedicated full-workflow and adverse-path regression, OpenAPI 3.1.1 documentation, architecture comparison and sensitivity analysis, SA9, AS3, known limitations, and a maintenance and handover plan. Technical results and screenshots are indexed under `weeks/week-17/evidence/`.
+Week 18, **Final Integration Review Examination and Technical Defense**, prepares a controlled final demonstration, recovery script, evidence map, peer-review worksheet, timed mock-defense prompts, E3 defense brief, and individual-contribution review. The application code is the tagged Week 17 build. The 3 December 2026 technical rerun passed 16 focused tests with 86 assertions and 62 complete backend tests with 317 assertions; Flutter analysis found no issues and 16 Flutter tests succeeded. The Week 18 package is local and awaiting student review, commit, and push.
 
-The readiness recommendation remains conditional academic nonproduction use only. External stakeholder UAT participation, findings, acknowledgment, and acceptance are not claimed and remain pending. MariaDB staging, institutional identity, production HTTPS, centralized monitoring, backup restore, full rollback, endurance, and named operational ownership also remain prerequisites for broader use.
+Human stakeholder UAT acknowledgment, any instructor-authorized peer review, the student's timed mock defense and reflection, panel evaluation, and individual viva remain pending until they actually occur. The recommendation remains controlled academic nonproduction use only. MariaDB staging, institutional identity, production HTTPS, centralized alerts, backup restoration, full rollback, endurance, and named operational ownership remain unverified.
+
+Start at `weeks/week-18/WEEK-18-SUMMARY.md`, `weeks/week-18/evidence/EVIDENCE-MAP.md`, and `weeks/week-18/assessment/FINAL-DEMONSTRATION-AND-RECOVERY.md`. Genuine Week 17 browser captures are linked with their original date and are backup evidence, not relabeled as new Week 18 captures.
 
 ## Approved stack
 
@@ -56,6 +58,7 @@ weeks/
     evidence/                  logs, screenshots, results, and evidence index
     WEEK-17-SUMMARY.md
     SUBMISSION-CHECKLIST.md
+  week-18/                     final demo, evidence map, E3 preparation, activities, and results
 evidence/week-14/
     screenshots/source-code/  real VS Code captures
     screenshots/application/  real browser captures

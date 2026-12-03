@@ -1,5 +1,28 @@
 # Project Progress
 
+## Active Week 18 work
+
+- Week: 18 Final Integration Review Examination and Technical Defense
+- Branch: `week-18-final-review-defense`
+- Baseline and previous tag: `v17.0.0-week17-uat-documentation-evaluation` at `75ba60fb2802b386a56ed43eb0014a962be1ae7a`
+- Planned tag: `v18.0.0-week18-final-review-defense`; no Week 18 commit, push, tag, or release yet
+- Student reconfirmed instructor approval and registration for Project 8 on 3 December 2026; official registry not inspected
+
+### Technical work and evidence
+
+- Retained the tagged Week 17 application code as the final technical baseline.
+- Added Week 18 demonstration/recovery, evidence map, diagram, activities, E3 defense brief, contribution/reflection worksheet, summary, checklist, laboratory log, and machine-readable results under `weeks/week-18/`.
+- Focused journey and automation tests: 16 passed, 86 assertions. Full backend: 62 passed, 317 assertions. Flutter analysis: no issues; 16 test events succeeded.
+- Existing Week 17 genuine browser images are referenced with their 2 December capture provenance; a fresh Week 18 desktop/narrow login check and two app-only captures are complete; the full live workflow rehearsal remains pending.
+- The existing unrelated local edit in `weeks/week-16/assessment/REFLECTION-REVIEW.md` predates Week 18 and is excluded from its staging list.
+
+### Pending human and release actions
+
+- Student reviews the Week 18 package, verifies personal contribution/reflection, rehearses the live demonstration and timed mock defense, and arranges any instructor-authorized peer review and formal E3 panel/viva.
+- Week 17 stakeholder UAT acknowledgment remains pending. The central eleven-page Week 18 evidence DOCX was exported through Word and visually inspected; it remains outside Git.
+- Student approval is required before the Week 18 commit and push; separate explicit approval is required for its immutable tag and GitHub Release.
+- Local controlled tests do not prove production readiness, real notification delivery, external stakeholder acceptance, or a completed examination.
+
 ## Active Week 17 work
 
 - Week: 17 Final Integration UAT Documentation and Evaluation

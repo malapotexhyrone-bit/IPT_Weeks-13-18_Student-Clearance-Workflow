@@ -1,0 +1,53 @@
+Resolving dependencies...
+Downloading packages...
+  cupertino_icons 1.0.9 (2.0.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":23168,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/week15_state_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/week15_state_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1}
+{"suite":{"id":2,"platform":"vm","path":"C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/widget_test.dart"},"type":"suite","time":5}
+{"test":{"id":3,"name":"loading C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/widget_test.dart","suiteID":2,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":5}
+{"count":2,"time":5,"type":"allSuites"}
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+{"testID":3,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2148}
+{"group":{"id":4,"suiteID":2,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":6,"line":null,"column":null,"url":null},"type":"group","time":2151}
+{"test":{"id":5,"name":"login screen explains server-owned role and HTTPS boundary","suiteID":2,"groupIDs":[4],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":8,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/widget_test.dart"},"type":"testStart","time":2152}
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2244}
+{"group":{"id":6,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":8,"line":null,"column":null,"url":null},"type":"group","time":2244}
+{"test":{"id":7,"name":"student dashboard exposes loading then empty initiation state","suiteID":0,"groupIDs":[6],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":12,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/week15_state_test.dart"},"type":"testStart","time":2244}
+{"testID":5,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3223}
+{"test":{"id":8,"name":"login validates missing credentials before calling API","suiteID":2,"groupIDs":[4],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":25,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/widget_test.dart"},"type":"testStart","time":3224}
+{"testID":7,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3397}
+{"test":{"id":9,"name":"office dashboard exposes an empty assigned queue","suiteID":0,"groupIDs":[6],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":38,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/week15_state_test.dart"},"type":"testStart","time":3398}
+{"testID":9,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3508}
+{"test":{"id":10,"name":"forbidden office response offers a safe role exit","suiteID":0,"groupIDs":[6],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":59,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/week15_state_test.dart"},"type":"testStart","time":3508}
+{"testID":8,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3520}
+{"test":{"id":11,"name":"invalid credentials use a generic error","suiteID":2,"groupIDs":[4],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":38,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/widget_test.dart"},"type":"testStart","time":3520}
+{"testID":10,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3688}
+{"test":{"id":12,"name":"not-found response remains correlated and hides internals","suiteID":0,"groupIDs":[6],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":93,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/week15_state_test.dart"},"type":"testStart","time":3689}
+{"testID":12,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3777}
+{"test":{"id":13,"name":"network failure recovers after the user retries","suiteID":0,"groupIDs":[6],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":121,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/week15_state_test.dart"},"type":"testStart","time":3778}
+{"testID":11,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3860}
+{"test":{"id":14,"name":"student login opens only the student dashboard","suiteID":2,"groupIDs":[4],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":49,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/widget_test.dart"},"type":"testStart","time":3860}
+{"testID":13,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3908}
+{"test":{"id":15,"name":"timeout response gives a bounded actionable error","suiteID":0,"groupIDs":[6],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":163,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/week15_state_test.dart"},"type":"testStart","time":3908}
+{"testID":15,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4002}
+{"test":{"id":16,"name":"server failure is distinct from an empty admin state","suiteID":0,"groupIDs":[6],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":193,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/week15_state_test.dart"},"type":"testStart","time":4003}
+{"testID":16,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4152}
+{"test":{"id":17,"name":"administrator empty state does not claim a failure","suiteID":0,"groupIDs":[6],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":219,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/week15_state_test.dart"},"type":"testStart","time":4153}
+{"testID":14,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4240}
+{"test":{"id":18,"name":"office login opens the assigned office queue","suiteID":2,"groupIDs":[4],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":58,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/widget_test.dart"},"type":"testStart","time":4240}
+{"testID":17,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4274}
+{"testID":18,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4450}
+{"test":{"id":19,"name":"administrator can request the protected exchange","suiteID":2,"groupIDs":[4],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":66,"root_column":3,"root_url":"file:///C:/Users/Admin/Documents/IPT/IPT_Weeks-13-18_Student-Clearance-Workflow/frontend/test/widget_test.dart"},"type":"testStart","time":4451}
+{"testID":19,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4748}
+{"success":true,"type":"done","time":4779}

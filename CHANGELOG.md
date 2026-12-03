@@ -2,7 +2,25 @@
 
 This changelog follows the continuing Weeks 13-18 Student Clearance Workflow. Each completed week is preserved by its own version tag and GitHub release.
 
-## Unreleased - Week 17 Final Integration UAT Documentation and Evaluation
+## Unreleased - Week 18 Final Integration Review Examination and Technical Defense
+
+### Prepared
+
+- Added a final requirement-to-evidence map, controlled demonstration and recovery script, data-flow diagram, E3 portfolio brief, peer red-team self-audit, timed mock-defense worksheet, and individual-contribution/reflection review.
+- Preserved the Week 17 application code and genuine browser captures as the technical baseline; the Week 18 documents identify their original capture provenance.
+
+### Verified
+
+- Reran the representative-role journey and automation failure cases: 16 tests, 86 assertions.
+- Reran the full Laravel regression: 62 tests, 317 assertions. Flutter analysis found no issues; 16 Flutter tests succeeded.
+- The unavailable-office failure returned a safe `503` without partial records and recovered after restoration in isolated test data. The final demo script now states the stop, restore, retry, and backup-evidence path.
+
+### Boundaries
+
+- Human stakeholder UAT acknowledgment, permitted peer review, student rehearsal/reflection, panel evaluation, and individual viva remain pending.
+- The controlled academic build and local notification adapter do not establish production readiness or external message delivery.
+
+## Week 17 Final Integration UAT Documentation and Evaluation (tagged)
 
 ### Added
 
@@ -16,7 +34,7 @@ This changelog follows the continuing Weeks 13-18 Student Clearance Workflow. Ea
 - External stakeholder participation, findings, acknowledgment, and acceptance remain pending and are not replaced by automated tests or screenshots.
 - The build remains conditional for controlled academic nonproduction demonstration only.
 
-## Unreleased - Week 16 Performance Reliability and Deployment Evaluation
+## Week 16 Performance Reliability and Deployment Evaluation (tagged)
 
 ### Added
 
