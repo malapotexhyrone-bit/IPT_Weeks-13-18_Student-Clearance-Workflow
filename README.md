@@ -7,19 +7,21 @@ This repository is the continuing Project 8 Student Clearance Workflow for PFEBS
 | Week | Version | Module title | Status |
 | --- | --- | --- | --- |
 | 13 | `v13.0.0-week13-automation` | Advanced Automation and Scripting | Complete |
-| 14 | `v14.0.0-week14-secure-integration` | Secure Data Exchange and Encryption | In progress |
-| 15 | `v15.0.0-week15-testing-hardening` | Integration Testing and Security Hardening | Not started |
-| 16 | `v16.0.0-week16-performance-deployment` | Performance Reliability and Deployment Evaluation | Not started |
-| 17 | `v17.0.0-week17-uat-documentation` | Final Integration UAT Documentation and Evaluation | Not started |
-| 18 | `v18.0.0-week18-final-defense` | Final Integration Review Examination and Technical Defense | Not started |
+| 14 | `v14.0.0-week14-secure-integration` | Secure Data Exchange and Encryption | Tagged; GitHub Release missing |
+| 15 | `v15.0.0-week15-testing-hardening` | Integration Testing and Security Hardening | Tagged and released |
+| 16 | `v16.0.0-week16-performance-deployment` | Performance Reliability and Deployment Evaluation | Complete and tagged; release publication not verified in Week 17 |
+| 17 | `v17.0.0-week17-uat-documentation-evaluation` | Final Integration UAT Documentation and Evaluation | Tagged; stakeholder acceptance pending |
+| 18 | `v18.0.0-week18-final-review-defense` | Final Integration Review Examination and Technical Defense | Technical defense package prepared locally; human examination pending |
 
-Week 13 remains preserved at `v13.0.0-week13-automation`. Week 14 is being developed on `week14-secure-integration`; it will not receive its final tag or release until every required checkpoint is approved and the complete week is verified.
+Week 18 continues from the verified Week 17 tag on `week-18-final-review-defense`. Published weekly tags remain immutable.
 
 ## Current status
 
-Week 14, **Secure Data Exchange and Encryption**, is in progress. Checkpoint 1 added an administrator-only sender and a controlled receiver that exchange minimized clearance data over certificate-validated HTTPS. Checkpoint 2 replaces the Week 13 role selector with password authentication, generic invalid-credential handling, login throttling, two-hour Sanctum tokens, token revocation, and server-selected student, office, or administrator dashboards. The administrator Flutter view calls the protected secure-send endpoint without letting the browser choose its role.
+Week 18, **Final Integration Review Examination and Technical Defense**, prepares a controlled final demonstration, recovery script, evidence map, peer-review worksheet, timed mock-defense prompts, E3 defense brief, and individual-contribution review. The application code is the tagged Week 17 build. The 3 December 2026 technical rerun passed 16 focused tests with 86 assertions and 62 complete backend tests with 317 assertions; Flutter analysis found no issues and 16 Flutter tests succeeded. The Week 18 package is local and awaiting student review, commit, and push.
 
-The real browser journey covers desktop and narrow login, generic invalid credentials, student and Library role boundaries, and an accepted administrator secure exchange over the trusted local HTTPS API. Activity 1, Activity 2, SA8, IA5, residual risks, reproduction steps, and defense preparation are consolidated in `docs/WEEK14-SECURE-INTEGRATION-REPORT.md`. The combined central evidence DOCX is complete and stored outside Git at `C:\Users\Admin\Documents\IPT\Evidence Document\Week-14-Screenshot-Journey-and-Evidence.docx`; the student's verified reflection remains pending. The student confirmed instructor approval and registration for Project 8; the official registry itself was not inspected. No instructor grade, stakeholder acceptance, production readiness, or completed oral defense is claimed.
+Human stakeholder UAT acknowledgment, any instructor-authorized peer review, the student's timed mock defense and reflection, panel evaluation, and individual viva remain pending until they actually occur. The recommendation remains controlled academic nonproduction use only. MariaDB staging, institutional identity, production HTTPS, centralized alerts, backup restoration, full rollback, endurance, and named operational ownership remain unverified.
+
+Start at `weeks/week-18/WEEK-18-SUMMARY.md`, `weeks/week-18/evidence/EVIDENCE-MAP.md`, and `weeks/week-18/assessment/FINAL-DEMONSTRATION-AND-RECOVERY.md`. Genuine Week 17 browser captures are linked with their original date and are backup evidence, not relabeled as new Week 18 captures.
 
 ## Approved stack
 
@@ -35,9 +37,29 @@ Laravel 12 was selected because it supports PHP 8.2. Laravel 13 requires PHP 8.3
 ```text
 backend/                       Laravel API and automation
 frontend/                      Flutter Web client
-docs/                          decisions, activities, and weekly report
-evidence/
-  week-14/
+docs/                          preserved earlier-week decisions and reports
+weeks/
+  week-15/
+    activities/                Activity 1 and Activity 2 interpretations
+    assessment/                IA6, strategy, and hardening register
+    diagrams/                  system, trust-boundary, and Flutter flow design
+    evidence/
+      api-tests/               controlled data and executed collection
+      logs/                    laboratory and recovery record
+      screenshots/             genuine setup, source, test, and application captures
+      test-results/            baseline, failures, targeted, and regression evidence
+    WEEK-15-SUMMARY.md
+    SUBMISSION-CHECKLIST.md
+  week-16/                     performance, deployment, monitoring, and recovery evidence
+  week-17/
+    activities/                measurable UAT criteria and architecture alternatives
+    assessment/                UAT, SA9, AS3, maintenance, handover, and reflection
+    diagrams/                  final architecture and trust boundaries
+    evidence/                  logs, screenshots, results, and evidence index
+    WEEK-17-SUMMARY.md
+    SUBMISSION-CHECKLIST.md
+  week-18/                     final demo, evidence map, E3 preparation, activities, and results
+evidence/week-14/
     screenshots/source-code/  real VS Code captures
     screenshots/application/  real browser captures
     screenshots/setup/        setup proof
@@ -71,7 +93,7 @@ flutter analyze
 flutter test
 ```
 
-The current backend regression result is 47 passing tests with 201 assertions. This includes five authentication tests with 31 assertions and 12 secure-exchange tests. The authentication suite covers server-owned role selection, password hashing, generic wrong/unknown-account errors, validation, throttling, logout, and revoked-token rejection. Laravel Pint and Flutter analysis pass; all six Flutter widget tests pass. Composer reports no known advisories after the affected Symfony packages were updated to 7.4.23. Six real end-to-end browser states and five additional controlled Flutter UI states were visually inspected without exposing passwords. The controlled states use intercepted fictional responses to verify validation, loading, empty, authorization, and network-error presentation; they are not represented as live backend results.
+Week 16 results remain preserved under `weeks/week-16/evidence/`. Week 17 focused UAT passes 6 tests with 43 assertions; the complete Laravel regression passes 62 tests with 317 assertions; all 16 recorded Flutter tests succeed. OpenAPI validation covers 15 paths, 14 schemas, and 79 resolved local references. The result files and pending screenshot evidence are indexed under `weeks/week-17/evidence/`. Passing automated results do not replace the pending external UAT acknowledgment.
 
 ## Data and safety
 

@@ -1,59 +1,47 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Student Clearance Workflow Laravel API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This Laravel 12 API owns authentication, authorization, validation, workflow state, audit events, automation recovery, health checks, and protected exchange for Project 8. Flutter Web is a public client and does not make trusted role or ownership decisions.
 
-## About Laravel
+## Requirements
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.2.12 or a compatible PHP 8.2 runtime
+- Composer 2.10.2 or a compatible Composer 2 runtime
+- Required PHP extensions reported by `composer check-platform-reqs`
+- MariaDB/MySQL for the intended local setup; isolated SQLite is used only by automated tests and the documented Week 16 controlled evaluation
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Local setup
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Run `composer install` from `backend`.
+2. Copy `.env.example` to `.env`; never commit the real `.env`.
+3. Create the controlled local database and update only the ignored `.env` with local credentials.
+4. Run `php artisan key:generate`.
+5. Run `php artisan migrate --seed` to create schema and fictional accounts.
+6. Generate a one-time local password with `php ../tools/reset-demo-password.php <fictional-email>`. Only its hash is stored.
+7. Follow the repository HTTPS instructions and confirm both health endpoints before starting UAT.
 
-## Learning Laravel
+## API contract
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+The implemented Week 17 contract is `../docs/openapi.yaml` and uses OpenAPI 3.1.1. The controlled base URL is `https://localhost:8443/api/v1`. Do not publish real tokens, local keys, certificate private material, or production endpoints in examples or evidence.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Verification
 
-## Laravel Sponsors
+```text
+php artisan test --filter=Week17UatTest
+php artisan test
+vendor/bin/pint --test
+composer validate --strict
+composer audit --locked
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+The Week 17 focused test covers the representative-role deficiency journey, completion, invalid input, missing authentication, wrong-office access, another-student access, unavailable-office failure, and recovery. Full results are stored under `../weeks/week-17/evidence/test-results/`.
 
-### Premium Partners
+## Roles and ownership
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- Students initiate and view only their clearance and resolve only their deficiencies.
+- Office users view and act only on tasks assigned to their office.
+- Administrators inspect permanent automation failures, request eligible bounded retry, and initiate the controlled protected exchange.
+- Every authorization decision is enforced by the API even when Flutter hides an unavailable action.
 
-## Contributing
+## Recovery boundary
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Invalid input, authentication failure, authorization failure, workflow conflict, and dependency unavailability return safe structured errors with a correlation identifier. Transactions prevent partial workflow state. Automation retries are bounded; permanent failure is routed for human action. Broader staging still requires MariaDB, backup restoration, centralized monitoring, production HTTPS, institutional identity, and named operational ownership.

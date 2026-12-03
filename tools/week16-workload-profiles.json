@@ -1,0 +1,42 @@
+{
+  "ordinary": {
+    "description": "Small ordinary office workload with pauses between four-user batches.",
+    "concurrency": 4,
+    "total_requests": 100,
+    "think_time_ms": 100,
+    "connect_timeout_ms": 500,
+    "request_timeout_ms": 1500,
+    "request_mix": [
+      { "name": "application_liveness", "path": "/health/live", "expected_status": 200, "weight": 10 },
+      { "name": "application_readiness", "path": "/health/ready", "expected_status": 200, "weight": 10 },
+      { "name": "student_clearance_status", "path": "/clearances/current", "expected_status": 200, "role": "student", "weight": 40 },
+      { "name": "office_task_queue", "path": "/office-tasks", "expected_status": 200, "role": "office", "weight": 30 },
+      { "name": "administrator_failure_queue", "path": "/automation/failures", "expected_status": 200, "role": "admin", "weight": 10 }
+    ],
+    "acceptance_thresholds": {
+      "p95_latency_ms": 750,
+      "max_error_rate_percent": 1,
+      "min_throughput_requests_per_second": 5
+    }
+  },
+  "peak": {
+    "description": "Controlled graduation-period peak using sixteen concurrent users and no artificial pause.",
+    "concurrency": 16,
+    "total_requests": 400,
+    "think_time_ms": 0,
+    "connect_timeout_ms": 500,
+    "request_timeout_ms": 1500,
+    "request_mix": [
+      { "name": "application_liveness", "path": "/health/live", "expected_status": 200, "weight": 5 },
+      { "name": "application_readiness", "path": "/health/ready", "expected_status": 200, "weight": 10 },
+      { "name": "student_clearance_status", "path": "/clearances/current", "expected_status": 200, "role": "student", "weight": 45 },
+      { "name": "office_task_queue", "path": "/office-tasks", "expected_status": 200, "role": "office", "weight": 30 },
+      { "name": "administrator_failure_queue", "path": "/automation/failures", "expected_status": 200, "role": "admin", "weight": 10 }
+    ],
+    "acceptance_thresholds": {
+      "p95_latency_ms": 1200,
+      "max_error_rate_percent": 2,
+      "min_throughput_requests_per_second": 10
+    }
+  }
+}

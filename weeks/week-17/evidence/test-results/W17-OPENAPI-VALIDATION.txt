@@ -1,0 +1,4 @@
+OpenAPI 3.1.1 YAML parsed successfully.
+Paths: 15
+Schemas: 14
+Resolved local references: 79

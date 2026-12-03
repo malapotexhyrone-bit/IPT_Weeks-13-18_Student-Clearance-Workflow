@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\AutomationFailureController;
 use App\Http\Controllers\Api\V1\ClearanceController;
 use App\Http\Controllers\Api\V1\CurrentUserController;
 use App\Http\Controllers\Api\V1\DeficiencyResolutionController;
+use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\OfficeTaskQueueController;
 use App\Http\Controllers\Api\V1\OfficeTaskReviewController;
 use App\Http\Controllers\Api\V1\SecureExchangeController;
@@ -12,8 +13,10 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
+    Route::get('/health/live', [HealthController::class, 'live']);
+    Route::get('/health/ready', [HealthController::class, 'ready']);
     Route::post('/auth/login', [AuthenticationController::class, 'store'])
-        ->middleware('throttle:5,1');
+        ->middleware('throttle:login');
     Route::post('/secure-exchange/receive', [SecureExchangeController::class, 'receive'])
         ->middleware('exchange.auth');
 });
